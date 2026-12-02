@@ -1,0 +1,396 @@
+/*
+ * MintPaper - default (mint / neutral grey) Typora theme
+ * ----------------------------
+ * A calm Markdown reading/writing style with compact headings,
+ * rounded code blocks and bordered tables.
+ *
+ * Typora theme name: mintpaper
+ * Install: copy to %APPDATA%\Typora\themes\mintpaper.css
+ */
+
+:root {
+    /* --- MintPaper palette (stock light) --- */
+    --wbd-text: #000000e6;
+    --wbd-text-secondary: #000000b3;
+    --wbd-text-tertiary: #00000080;
+    --wbd-link: #1470b4;
+    --wbd-link-hover: #0e58a0;
+    --wbd-accent: #00c29a;
+    --wbd-canvas: #fafafa;
+    --wbd-surface: #ffffff;
+    --wbd-surface-2: #f7f7f7;
+    --wbd-surface-3: #ebebeb;
+    --wbd-border: #ebebeb;
+    --wbd-border-strong: #e6e6e6;
+    --wbd-inline-code-bg: #0000000d;
+    --wbd-code-fg: #24292e;
+    --wbd-code-comment: green;
+    --wbd-code-keyword: #d73a49;
+    --wbd-code-entity: #6f42c1;
+    --wbd-code-constant: #005cc5;
+    --wbd-code-string: #032f62;
+    --wbd-code-builtin: #e36209;
+    --wbd-code-tag: #22863a;
+
+    /* --- Typora UI variables --- */
+    --text-color: var(--wbd-text);
+    --bg-color: var(--wbd-surface);
+    --side-bar-bg-color: var(--wbd-canvas);
+    --control-text-color: var(--wbd-text-secondary);
+    --meta-content-color: var(--wbd-text-tertiary);
+    --active-file-bg-color: #f2f2f2;
+    --active-file-border-color: var(--wbd-accent);
+    --item-hover-bg-color: #f2f2f2;
+    --item-selected-bg-color: #f7f7f7;
+    --input-bg-color: var(--wbd-surface-2);
+    --btn-hover-bg-color: #e6e6e6;
+    --window-border-color: var(--wbd-border);
+    --code-block-bg-color: var(--wbd-surface-2);
+    --code-block-color: var(--wbd-code-fg);
+    --table-border-color: var(--wbd-border);
+    --table-header-bg-color: var(--wbd-surface-2);
+    --table-bg-color: var(--wbd-surface);
+    --table-n2-bg-color: #fafafa;
+    --blockquote-border-color: var(--wbd-border);
+    --blockquote-color: var(--wbd-text);
+    --blockquote-bg-color: transparent;
+    --a-color: var(--wbd-link);
+    --title-color: var(--wbd-text);
+    --strong-color: var(--wbd-text);
+    --h2-underline-color: var(--wbd-border);
+    --horizontal-divider-color: var(--wbd-border);
+    --yaml-color: var(--wbd-text-tertiary);
+    --yaml-bg-color: var(--wbd-surface-2);
+    --rawblock-edit-panel-bd: var(--wbd-surface-2);
+    --blur-text-color: #0000004d;
+    --outline-active-color: var(--wbd-accent);
+    --checkbox-checked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024' width='200' height='200'%3E%3Cpath d='M425.984 726.016l384-384-59.99-61.995-324.01 324.011-152.021-152.021L213.973 512zm384-598.016q36.01 0 61.013 25.984T896 213.974v596.01q0 34.005-25.003 59.99t-61.013 25.983h-596.01q-36.011 0-61.014-25.984t-25.003-59.989v-596.01q0-34.006 25.003-59.99T213.973 128h596.011z' fill='%2300c29a'/%3E%3C/svg%3E");
+    --checkbox-unchecked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024' width='200' height='200'%3E%3Cpath d='M810.667 213.333v597.334H213.333V213.333h597.334m0-85.333H213.333C166.4 128 128 166.4 128 213.333v596.01q0 34.005 25.003 59.99t61.013 25.983h596.011q36.01 0 61.013-25.984t25.003-59.989V213.333q0-34.006-25.003-59.99T810.667 128z' fill='%2300000080'/%3E%3C/svg%3E");
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Microsoft Yahei", sans-serif;
+    color: var(--wbd-text);
+    line-height: 1.75;
+    background: var(--wbd-surface);
+}
+
+#write {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 40px 100px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--wbd-text);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+@media only screen and (min-width: 1400px) {
+    #write { max-width: 1024px; }
+}
+
+/* ===== 标题：MintPaper 字号层级 1.25 / 1 / 1 / 0.875 em ===== */
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+    color: var(--wbd-text);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+#write h1 {
+    font-size: 1.25em;
+    margin: 20px 0 16px;
+}
+
+#write h2,
+#write h3 {
+    font-size: 1em;
+    margin: 16px 0 4px;
+}
+
+#write h4,
+#write h5,
+#write h6 {
+    font-size: .875em;
+    margin: 8px 0 4px;
+}
+
+#write h1:first-child,
+#write h2:first-child,
+#write h3:first-child,
+#write h4:first-child,
+#write h5:first-child,
+#write h6:first-child { margin-top: 0; }
+
+#write h1:last-child,
+#write h2:last-child,
+#write h3:last-child,
+#write h4:last-child,
+#write h5:last-child,
+#write h6:last-child { margin-bottom: 0; }
+
+/* ===== 正文与列表 ===== */
+#write p {
+    font-size: .875em;
+    margin: 0 0 12px;
+}
+
+#write p:first-child { margin-top: 0; }
+#write p:last-child { margin-bottom: 0; }
+
+#write ul,
+#write ol {
+    font-size: .875em;
+    margin: 0 0 16px;
+    padding-left: 1.25em;
+}
+
+#write ul:first-child,
+#write ol:first-child { margin-top: 0; }
+
+#write ul:last-child,
+#write ol:last-child { margin-bottom: 0; }
+
+#write ul { list-style-type: disc; }
+#write ol { list-style-type: decimal; }
+
+#write li {
+    margin: 0 0 4px;
+}
+
+#write li:last-child { margin-bottom: 0; }
+
+#write ul ul,
+#write ul ol,
+#write ol ul,
+#write ol ol,
+#write li > p {
+    font-size: 1em;
+    margin: 0;
+}
+
+
+#write .md-task-list-item > input { margin-left: -1.3em; }
+
+/* ===== 强调、链接 ===== */
+#write strong { font-weight: 600; }
+
+#write a,
+#write a:visited {
+    color: var(--wbd-link);
+    text-decoration: none;
+    transition: color .15s;
+}
+
+#write a:hover {
+    color: var(--wbd-link-hover);
+    text-decoration: underline;
+}
+
+/* ===== 行内代码 ===== */
+#write code,
+#write tt {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 1em;
+    color: var(--wbd-text);
+    background-color: var(--wbd-inline-code-bg);
+    border-radius: 3px;
+    padding: 2px 4px;
+}
+
+/* ===== 分隔线 ===== */
+#write hr {
+    border: none;
+    border-top: 1px solid var(--wbd-border);
+    height: 0;
+    margin: 20px 0;
+}
+
+/* ===== 引用 ===== */
+#write blockquote {
+    border-left: 4px solid var(--wbd-border);
+    color: var(--wbd-text);
+    background: transparent;
+    padding: 0 0 0 12px;
+    margin: 12px 0;
+}
+
+#write blockquote p { font-size: .875em; }
+#write blockquote blockquote {
+    border-left-color: var(--wbd-border-strong);
+    margin: 8px 0 0;
+    padding-left: 12px;
+}
+
+/* ===== 表格：圆角 12px、表头浅绿、8px/12px 内边距 ===== */
+#write table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+    margin: 12px 0;
+    border: 1px solid var(--wbd-border);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: .875em;
+}
+
+#write table th {
+    background-color: var(--wbd-surface-2);
+    border-right: 1px solid var(--wbd-border);
+    border-bottom: 1px solid var(--wbd-border);
+    text-align: left;
+    font-weight: 600;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+#write table td {
+    border-right: 1px solid var(--wbd-border);
+    border-bottom: 1px solid var(--wbd-border);
+    padding: 8px 12px;
+    margin: 0;
+}
+
+#write table th:last-child,
+#write table td:last-child { border-right: none; }
+
+#write table tr:last-child td { border-bottom: none; }
+#write table th p,
+#write table td p { margin: 0; font-size: 1em; }
+
+/* ===== 图片 ===== */
+#write img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+/* ===== 公式 ===== */
+#write .mathjax-block,
+#write .md-math-block {
+    margin: 12px 0;
+    font-size: .875em;
+}
+
+#write .md-mathjax-midline { background: var(--wbd-surface); }
+
+/* ===== 代码块：16px 圆角 + 36px 头部 + 12/16px 内边距 ===== */
+#write .md-fences,
+#write pre.md-fences {
+    background-color: var(--wbd-surface-2);
+    border: 1px solid var(--wbd-border);
+    border-radius: 16px;
+    color: var(--wbd-code-fg);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: .75em;
+    line-height: 1.75;
+    margin: 12px 0;
+    padding: 12px 16px;
+    overflow: hidden;
+}
+
+#write .md-fences .CodeMirror,
+#write .md-fences .CodeMirror-scroll,
+#write .md-fences .CodeMirror-lines {
+    background: transparent;
+    font-family: inherit;
+}
+
+#write .md-fences .CodeMirror-gutters {
+    background: transparent;
+    border-right: 1px solid var(--wbd-border);
+}
+
+#write .md-fences .code-tooltip {
+    background: var(--wbd-surface-2);
+    border-top: 1px solid var(--wbd-border);
+    box-shadow: 0 6px 24px 0 #0000000a, 0 4px 6px 0 #0000000a;
+}
+
+#write .md-fences code,
+#write pre code {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    font-size: inherit;
+}
+
+#write pre.md-meta-block {
+    padding: 12px 16px;
+    font-size: .875em;
+    line-height: 1.6;
+    background-color: var(--wbd-surface-2);
+    border: 1px solid var(--wbd-border);
+    border-radius: 12px;
+    color: var(--wbd-text-secondary);
+    margin-top: 0 !important;
+}
+
+/* MintPaper 亮色语法配色（GitHub-light 系） */
+#write .hljs-comment,
+#write .hljs-quote { color: var(--wbd-code-comment); font-style: italic; }
+#write .hljs-keyword,
+#write .hljs-selector-tag,
+#write .hljs-literal,
+#write .hljs-section,
+#write .hljs-link { color: var(--wbd-code-keyword); }
+#write .hljs-attribute,
+#write .hljs-attr,
+#write .hljs-variable,
+#write .hljs-template-variable,
+#write .hljs-entity { color: var(--wbd-code-entity); }
+#write .hljs-number,
+#write .hljs-symbol,
+#write .hljs-bullet,
+#write .hljs-meta { color: var(--wbd-code-constant); }
+#write .hljs-string,
+#write .hljs-regexp,
+#write .hljs-addition,
+#write .hljs-url { color: var(--wbd-code-string); }
+#write .hljs-built_in,
+#write .hljs-type,
+#write .hljs-class .hljs-title { color: var(--wbd-code-builtin); }
+#write .hljs-tag,
+#write .hljs-name,
+#write .hljs-selector-class,
+#write .hljs-selector-id { color: var(--wbd-code-tag); }
+#write .hljs-title,
+#write .hljs-function { color: var(--wbd-code-constant); }
+#write .hljs-emphasis { font-style: italic; }
+#write .hljs-strong { font-weight: 600; }
+
+/* ===== Typora 交互细节 ===== */
+#write .md-focus { background: transparent; }
+#write .md-focus-ring { border-radius: 4px; }
+#write .md-image.md-focus img { box-shadow: 0 0 0 2px var(--wbd-accent); }
+
+::selection {
+    background: #bdded3;
+    color: var(--wbd-text);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--wbd-border-strong); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--wbd-accent); }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media print {
+    html { font-size: 13px; }
+    #write {
+        max-width: none;
+        padding: 0;
+        border: none;
+    }
+    table, pre, blockquote { page-break-inside: avoid; }
+    pre, blockquote { word-wrap: break-word; }
+    a { color: var(--wbd-text) !important; text-decoration: none !important; }
+}
